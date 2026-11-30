@@ -3,17 +3,23 @@
 Короткая сводка для основателя и для любого агента, который продолжает работу.
 Обновляется в конце каждой рабочей сессии. Подробности — `backlog.md`, история — `CHANGELOG.md`.
 
-**Последнее обновление:** 2026-11-24 (вечер)
+**Последнее обновление:** 2026-11-30 (вечер)
 
 ## Состояние одной строкой
-Продукт — **BeContact**, сайт **https://becontact.app**. Все 6 доработок перед ревью Apple выкачены, **политика и условия опубликованы** (becontact.app/privacy, /terms), Wallet-карта белая. Дальше — анкета App Privacy (основатель) и сборка 0.3.0.
+Продукт — **BeContact**, сайт **https://becontact.app**. Доработки перед ревью Apple выкачены, политика опубликована, **анкета App Privacy опубликована**, **сборка 0.3.0 (build 3) собрана и отправлена в TestFlight**. Дальше — проверить 0.3.0 на iPhone и страница App Store.
 
 ## С чего начать в следующий раз
-1. **Анкета App Privacy** в App Store Connect (вход основателя) — по `docs/06-business/legal/app-privacy-labels.md`; Privacy Policy URL = https://becontact.app/privacy.
-2. **Сборка 0.3.0**: поднять `version` в `app.json`, `npx eas-cli build --platform ios --profile production --auto-submit` (нужен вход основателя). В ней: имя «BeContact» и новая иконка. По желанию — заставка со знаком.
+1. **Проверить 0.3.0 из TestFlight** на iPhone: имя «BeContact» под иконкой, новая иконка, вход, AI-согласие. OTA теперь идут только на runtime 0.3.0 (`--platform ios`).
+2. По желанию — заставка (splash) со знаком в следующей сборке.
 3. **Страница App Store (SC-071)**: подзаголовок, описание, ключевые слова, скриншоты, категория (Бизнес / Продуктивность).
 4. **Оплата Pro через IAP (SC-060) — до 4 января 2027.**
 5. Юристу — 20 вопросов из `docs/06-business/legal/README.md` до публичного запуска.
+
+## Сделано 2026-11-30
+- **App Privacy** в App Store Connect заполнена и опубликована по `docs/06-business/legal/app-privacy-labels.md`: 11 типов данных, все App Functionality, Linked, без Tracking.
+- PR #21: версия 0.3.0, из `assets/icon.png` убран альфа-канал (Apple не принимает прозрачную иконку). Сборка 0.3.0 build 3 (EAS, проект `@hooovos-team/smart-contacts`), авто-отправка в App Store Connect.
+- Сборку запускать **только из `apps/mobile`** (`cd .../apps/mobile && npm_config_cache=... npx eas-cli build ...`). Из корня EAS создаёт новый проект — так случайно появился пустой `@hooovo/smart-contacts` в личном аккаунте (удалить на expo.dev, не срочно).
+- Локально пропадал `apps/mobile/node_modules` — восстановить `npm ci` в `apps/mobile`.
 
 ## Сделано 2026-11-24
 - PR #18: белая Wallet-карта с логотипом BeContact (`docs/02-design/wallet-white.png`), иконка приложения (`apps/mobile/assets/icon.png`, появится в 0.3.0).
